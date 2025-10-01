@@ -32,12 +32,17 @@ erDiagram
       CharField first_names
       xxx yyy
   }
+  Religion {
+      CharField name
+  }
     
   Country ||--o{ Place : ""
   Place ||--o{ Street : ""
   Street ||--o{ Address : ""
   Person ||--o{ PeriodOfResidence : ""
   PeriodOfResidence }o--|| Address : ""
-  Person }o--o| Place : "was born in"
-  Person }o--o| Place : "died in"
+  Person }o--o| Place : "birthplace of"
+  Person }o--o| Place : "deathplace of"
+  Person }o--o{ Religion : ""
+  Person }o--o{ Person : "related to"
 ```
